@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="es" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FruitAI - Sistema Inteligente de Clasificación</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/globals.css">
+    <style>
+        .gradient-mesh {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .camera-grid {
+            background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.1) 10px, transparent 10px, transparent 20px);
+        }
+        .pulse-ring {
+            animation: pulse-ring 2s infinite;
+        }
+        @keyframes pulse-ring {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            50% {
+                transform: scale(1.1);
+                opacity: 0.7;
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body class="h-full bg-background text-foreground font-['DM_Sans']">
+    <!-- Modern header with gradient and better typography -->
+    <header class="gradient-mesh text-white shadow-2xl">
+        <div class="container mx-auto px-6 py-8">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-4">
+                    <div class="p-3 bg-white/20 rounded-2xl backdrop-blur-sm">
+                        <i data-lucide="scan-line" class="w-8 h-8"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-3xl font-bold font-['Space_Grotesk']">Harvest Vision</h1>
+                        <p class="text-white/80 text-sm">Sistema Inteligente</p>
+                    </div>
+                </div>
+                <button id="darkModeToggle" class="p-3 bg-white/20 rounded-2xl backdrop-blur-sm hover:bg-white/30 transition-all">
+                    <i data-lucide="moon" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-6 max-w-6xl">
+        <!-- Modern capture section with camera functionality -->
+        <section class="mb-8">
+            <div class="bg-card rounded-3xl shadow-xl border border-border overflow-hidden">
+                <div class="p-6 md:p-8">
+                    <h2 class="text-2xl font-bold font-['Space_Grotesk'] text-card-foreground mb-6 flex items-center">
+                        <i data-lucide="camera" class="w-7 h-7 mr-3 text-primary"></i>
+                        Capturar y Analizar
+                    </h2>
+                    
+                    <!-- Camera and Upload Options -->
+                    <div class="grid md:grid-cols-2 gap-6 mb-8">
+                        <!-- Camera Capture -->
+                        <div class="space-y-6">
+                            <h3 class="text-lg font-semibold text-card-foreground">Captura con Cámara</h3>
+                            <div id="cameraContainer" class="relative bg-muted rounded-2xl overflow-hidden aspect-video">
+                                <video id="cameraVideo" class="w-full h-full object-cover hidden" autoplay playsinline></video>
+                                <canvas id="cameraCanvas" class="w-full h-full object-cover hidden"></canvas>
+                                <div id="cameraPlaceholder" class="flex items-center justify-center h-full">
+                                    <div class="text-center">
+                                        <i data-lucide="video" class="w-16 h-16 mx-auto text-muted-foreground mb-4"></i>
+                                        <p class="text-muted-foreground">Cámara no iniciada</p>
+                                    </div>
+                                </div>
+                                <div id="cameraGrid" class="absolute inset-0 camera-grid opacity-50 hidden"></div>
+                            </div>
+                            <!-- Improved touch-friendly buttons with larger size and better spacing -->
+                            <div class="flex flex-col sm:flex-row space-y-3 sm:space-y-0 sm:space-x-3">
+                                <button id="startCameraBtn" class="flex-1 bg-primary hover:bg-primary/90 active:bg-primary/80 text-primary-foreground font-semibold py-4 px-6 rounded-xl transition-all flex items-center justify-center text-lg min-h-[56px] touch-manipulation">
+                                    <i data-lucide="video" class="w-6 h-6 mr-2"></i>
+                                    Iniciar Cámara
+                                </button>
+                                <button id="captureBtn" class="flex-1 bg-accent hover:bg-accent/90 active:bg-accent/80 text-accent-foreground font-semibold py-4 px-6 rounded-xl transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center text-lg min-h-[56px] touch-manipulation" disabled>
+                                    <i data-lucide="camera" class="w-6 h-6 mr-2"></i>
+                                    Capturar
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- File Upload -->
+                        <div class="space-y-6">
+                            <h3 class="text-lg font-semibold text-card-foreground">Subir Archivo</h3>
+                            <!-- Improved touch area with larger tap target -->
+                            <div id="uploadArea" class="border-2 border-dashed border-border hover:border-primary/50 active:border-primary rounded-2xl p-6 text-center cursor-pointer transition-all bg-muted/30 hover:bg-muted/50 active:bg-muted/60 aspect-video flex items-center justify-center touch-manipulation">
+                                <div id="uploadContent">
+                                    <i data-lucide="upload" class="w-16 h-16 mx-auto text-muted-foreground mb-4"></i>
+                                    <p class="text-lg text-card-foreground mb-2">Arrastra una imagen aquí</p>
+                                    <p class="text-sm text-muted-foreground">o toca para seleccionar</p>
+                                    <p class="text-xs text-muted-foreground mt-2">PNG, JPG, JPEG, GIF</p>
+                                </div>
+                                <input type="file" id="fileInput" accept="image/*" class="hidden">
+                            </div>
+                            <!-- Larger analyze button for better touch experience -->
+                            <button id="analyzeBtn" class="w-full bg-primary hover:bg-primary/90 active:bg-primary/80 text-primary-foreground font-semibold py-4 px-6 rounded-xl transition-all disabled:opacity-50 disabled:cursor-not-allowed hidden flex items-center justify-center text-lg min-h-[56px] touch-manipulation">
+                                <i data-lucide="zap" class="w-6 h-6 mr-2"></i>
+                                Analizar Imagen
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Image Preview -->
+                    <div id="imagePreview" class="hidden">
+                        <h3 class="text-lg font-semibold text-card-foreground mb-4">Vista Previa</h3>
+                        <div class="bg-muted rounded-2xl p-4">
+                            <img id="previewImg" class="max-w-full h-64 object-contain mx-auto rounded-xl shadow-lg">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Modern loading animation -->
+        <div id="loading" class="hidden mb-8">
+            <div class="bg-card rounded-3xl shadow-xl border border-border p-8">
+                <div class="flex items-center justify-center space-x-4">
+                    <div class="relative">
+                        <div class="w-12 h-12 border-4 border-primary/20 rounded-full"></div>
+                        <div class="absolute top-0 left-0 w-12 h-12 border-4 border-primary border-t-transparent rounded-full animate-spin"></div>
+                    </div>
+                    <div>
+                        <p class="text-lg font-semibold text-card-foreground">Analizando imagen...</p>
+                        <p class="text-sm text-muted-foreground">Procesando con IA avanzada</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Enhanced results section with modern cards -->
+        <div id="results" class="hidden space-y-8">
+            <!-- Classification Result -->
+            <div class="bg-card rounded-3xl shadow-xl border border-border overflow-hidden">
+                <div class="p-8">
+                    <h2 class="text-2xl font-bold font-['Space_Grotesk'] text-card-foreground mb-6 flex items-center">
+                        <i data-lucide="check-circle" class="w-7 h-7 mr-3 text-green-500"></i>
+                        Resultado del Análisis
+                    </h2>
+                    
+                    <div class="grid lg:grid-cols-2 gap-8">
+                        <div class="space-y-6">
+                            <div id="classificationResult">
+                                <div class="flex items-center space-x-4 mb-4">
+                                    <span id="classLabel" class="text-xl font-bold px-6 py-3 rounded-2xl text-white shadow-lg"></span>
+                                    <div class="flex-1">
+                                        <div class="flex items-center space-x-2">
+                                            <span class="text-sm text-muted-foreground">Confianza:</span>
+                                            <span id="confidence" class="font-semibold text-card-foreground"></span>
+                                        </div>
+                                        <div class="w-full bg-muted rounded-full h-2 mt-2">
+                                            <div id="confidenceBar" class="bg-primary h-2 rounded-full transition-all duration-500"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex justify-center">
+                            <img id="resultImage" class="max-w-full h-64 object-contain rounded-2xl shadow-lg border border-border">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Properties Grid -->
+            <div class="grid lg:grid-cols-3 gap-6">
+                <!-- Physical Properties -->
+                <div class="bg-card rounded-3xl shadow-xl border border-border overflow-hidden">
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold font-['Space_Grotesk'] text-card-foreground mb-4 flex items-center">
+                            <div class="p-2 bg-blue-100 rounded-xl mr-3">
+                                <i data-lucide="ruler" class="w-5 h-5 text-blue-600"></i>
+                            </div>
+                            Propiedades Físicas
+                        </h3>
+                        <div id="physicalProps" class="space-y-4">
+                            <!-- Dynamic content -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Colorimetry -->
+                <div class="bg-card rounded-3xl shadow-xl border border-border overflow-hidden">
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold font-['Space_Grotesk'] text-card-foreground mb-4 flex items-center">
+                            <div class="p-2 bg-purple-100 rounded-xl mr-3">
+                                <i data-lucide="palette" class="w-5 h-5 text-purple-600"></i>
+                            </div>
+                            Colorimetría
+                        </h3>
+                        <div id="colorimetryProps" class="space-y-4">
+                            <!-- Dynamic content -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chemical Properties -->
+                <div class="bg-card rounded-3xl shadow-xl border border-border overflow-hidden">
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold font-['Space_Grotesk'] text-card-foreground mb-4 flex items-center">
+                            <div class="p-2 bg-green-100 rounded-xl mr-3">
+                                <i data-lucide="flask-conical" class="w-5 h-5 text-green-600"></i>
+                            </div>
+                            Propiedades Químicas
+                        </h3>
+                        <div id="chemicalProps" class="space-y-4">
+                            <!-- Dynamic content -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        const uploadArea = document.getElementById('uploadArea');
+        const fileInput = document.getElementById('fileInput');
+        const imagePreview = document.getElementById('imagePreview');
+        const previewImg = document.getElementById('previewImg');
+        const analyzeBtn = document.getElementById('analyzeBtn');
+        const loading = document.getElementById('loading');
+        const results = document.getElementById('results');
+        
+        // Camera elements
+        const startCameraBtn = document.getElementById('startCameraBtn');
+        const captureBtn = document.getElementById('captureBtn');
+        const cameraVideo = document.getElementById('cameraVideo');
+        const cameraCanvas = document.getElementById('cameraCanvas');
+        const cameraPlaceholder = document.getElementById('cameraPlaceholder');
+        const cameraGrid = document.getElementById('cameraGrid');
+        const darkModeToggle = document.getElementById('darkModeToggle');
+
+        let stream = null;
+        let currentImageFile = null;
+
+        // Dark mode toggle
+        darkModeToggle.addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+            const icon = darkModeToggle.querySelector('i');
+            if (document.documentElement.classList.contains('dark')) {
+                icon.setAttribute('data-lucide', 'sun');
+            } else {
+                icon.setAttribute('data-lucide', 'moon');
+            }
+            lucide.createIcons();
+        });
+
+        // Camera functionality
+        startCameraBtn.addEventListener('click', async () => {
+            try {
+                stream = await navigator.mediaDevices.getUserMedia({ 
+                    video: { 
+                        width: { ideal: 1280 },
+                        height: { ideal: 720 },
+                        facingMode: 'environment'
+                    } 
+                });
+                
+                cameraVideo.srcObject = stream;
+                cameraVideo.classList.remove('hidden');
+                cameraPlaceholder.classList.add('hidden');
+                cameraGrid.classList.remove('hidden');
+                captureBtn.disabled = false;
+                
+                startCameraBtn.innerHTML = '<i data-lucide="video-off" class="w-6 h-6 mr-2"></i>Detener Cámara';
+                startCameraBtn.onclick = stopCamera;
+                
+                lucide.createIcons();
+            } catch (error) {
+                alert('Error al acceder a la cámara: ' + error.message);
+            }
+        });
+
+        function stopCamera() {
+            if (stream) {
+                stream.getTracks().forEach(track => track.stop());
+                stream = null;
+            }
+            
+            cameraVideo.classList.add('hidden');
+            cameraPlaceholder.classList.remove('hidden');
+            cameraGrid.classList.add('hidden');
+            captureBtn.disabled = true;
+            
+            startCameraBtn.innerHTML = '<i data-lucide="video" class="w-6 h-6 mr-2"></i>Iniciar Cámara';
+            startCameraBtn.onclick = () => startCameraBtn.click();
+            
+            lucide.createIcons();
+        }
+
+        captureBtn.addEventListener('click', () => {
+            const canvas = cameraCanvas;
+            const video = cameraVideo;
+            
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+            
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(video, 0, 0);
+            
+            // Add immediate visual feedback for touch
+            captureBtn.classList.add('pulse-ring');
+            captureBtn.style.transform = 'scale(0.95)';
+            
+            setTimeout(() => {
+                captureBtn.classList.remove('pulse-ring');
+                captureBtn.style.transform = 'scale(1)';
+            }, 200);
+            
+            canvas.toBlob((blob) => {
+                currentImageFile = new File([blob], 'camera-capture.jpg', { type: 'image/jpeg' });
+                
+                // Clear previous preview URL to prevent caching issues
+                if (previewImg.src && previewImg.src.startsWith('blob:')) {
+                    URL.revokeObjectURL(previewImg.src);
+                }
+                
+                const url = URL.createObjectURL(blob);
+                previewImg.src = url;
+                previewImg.onload = () => {
+                    imagePreview.classList.remove('hidden');
+                    analyzeBtn.classList.remove('hidden');
+                    results.classList.add('hidden');
+                };
+                
+            }, 'image/jpeg', 0.9);
+        });
+
+        // Upload area interactions with improved touch feedback
+        uploadArea.addEventListener('click', () => {
+            fileInput.click();
+        });
+
+        uploadArea.addEventListener('touchstart', (e) => {
+            uploadArea.style.transform = 'scale(0.98)';
+        });
+
+        uploadArea.addEventListener('touchend', (e) => {
+            uploadArea.style.transform = 'scale(1)';
+        });
+
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.classList.add('border-primary', 'bg-primary/5');
+        });
+
+        uploadArea.addEventListener('dragleave', () => {
+            uploadArea.classList.remove('border-primary', 'bg-primary/5');
+        });
+
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.classList.remove('border-primary', 'bg-primary/5');
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                handleFile(files[0]);
+            }
+        });
+
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files.length > 0) {
+                handleFile(e.target.files[0]);
+            }
+        });
+
+        function handleFile(file) {
+            if (!file.type.startsWith('image/')) {
+                alert('Por favor selecciona un archivo de imagen válido.');
+                return;
+            }
+
+            currentImageFile = file;
+            
+            // Clear previous preview URL
+            if (previewImg.src && previewImg.src.startsWith('blob:')) {
+                URL.revokeObjectURL(previewImg.src);
+            }
+            
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                previewImg.src = e.target.result;
+                previewImg.onload = () => {
+                    imagePreview.classList.remove('hidden');
+                    analyzeBtn.classList.remove('hidden');
+                    results.classList.add('hidden');
+                };
+            };
+            reader.readAsDataURL(file);
+        }
+
+        analyzeBtn.addEventListener('click', (e) => {
+            if (!currentImageFile) return;
+
+            // Touch feedback
+            e.target.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                e.target.style.transform = 'scale(1)';
+            }, 150);
+
+            const formData = new FormData();
+            formData.append('file', currentImageFile);
+
+            loading.classList.remove('hidden');
+            results.classList.add('hidden');
+
+            fetch('/api/predict', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                loading.classList.add('hidden');
+                if (data.success) {
+                    displayResults(data);
+                } else {
+                    alert('Error: ' + data.error);
+                }
+            })
+            .catch(error => {
+                loading.classList.add('hidden');
+                alert('Error al procesar la imagen: ' + error.message);
+            });
+        });
+
+        function displayResults(data) {
+            const { class_info, confidence, image_path } = data;
+            
+            // Set classification result
+            document.getElementById('classLabel').textContent = class_info.label;
+            document.getElementById('classLabel').style.backgroundColor = class_info.color;
+            document.getElementById('confidence').textContent = `${(confidence * 100).toFixed(1)}%`;
+            document.getElementById('confidenceBar').style.width = `${confidence * 100}%`;
+            document.getElementById('resultImage').src = image_path;
+
+            // Physical properties with modern styling
+            const physicalProps = document.getElementById('physicalProps');
+            physicalProps.innerHTML = `
+                <div class="flex justify-between items-center p-3 bg-muted/50 rounded-xl">
+                    <span class="text-muted-foreground font-medium">Diámetro</span>
+                    <span class="font-bold text-card-foreground">${class_info.propiedades_fisicas.diametro_cm} cm</span>
+                </div>
+                <div class="flex justify-between items-center p-3 bg-muted/50 rounded-xl">
+                    <span class="text-muted-foreground font-medium">Longitud</span>
+                    <span class="font-bold text-card-foreground">${class_info.propiedades_fisicas.longitud_cm} cm</span>
+                </div>
+                <div class="flex justify-between items-center p-3 bg-muted/50 rounded-xl">
+                    <span class="text-muted-foreground font-medium">Firmeza</span>
+                    <span class="font-bold text-card-foreground">${class_info.propiedades_fisicas.firmeza_kgf_cm2} kgf/cm²</span>
+                </div>
+            `;
+
+            // Colorimetry properties
+            const colorimetryProps = document.getElementById('colorimetryProps');
+            colorimetryProps.innerHTML = `
+                <div class="flex justify-between items-center p-3 bg-muted/50 rounded-xl">
+                    <span class="text-muted-foreground font-medium">a*</span>
+                    <span class="font-bold text-card-foreground">${class_info.colorimetria.a_star}</span>
+                </div>
+                <div class="flex justify-between items-center p-3 bg-muted/50 rounded-xl">
+                    <span class="text-muted-foreground font-medium">b*</span>
+                    <span class="font-bold text-card-foreground">${class_info.colorimetria.b_star}</span>
+                </div>
+                <div class="flex justify-between items-center p-3 bg-muted/50 rounded-xl">
+                    <span class="text-muted-foreground font-medium">Luminosidad</span>
+                    <span class="font-bold text-card-foreground">${class_info.colorimetria.luminosidad}</span>
+                </div>
+                <div class="flex justify-between items-center p-3 bg-muted/50 rounded-xl">
+                    <span class="text-muted-foreground font-medium">Tonalidad</span>
+                    <span class="font-bold text-card-foreground">${class_info.colorimetria.tonalidad}</span>
+                </div>
+                <div class="flex justify-between items-center p-3 bg-muted/50 rounded-xl">
+                    <span class="text-muted-foreground font-medium">Pureza</span>
+                    <span class="font-bold text-card-foreground">${class_info.colorimetria.pureza}</span>
+                </div>
+            `;
+
+            // Chemical properties
+            const chemicalProps = document.getElementById('chemicalProps');
+            chemicalProps.innerHTML = `
+                <div class="flex justify-between items-center p-3 bg-muted/50 rounded-xl">
+                    <span class="text-muted-foreground font-medium">Acidez</span>
+                    <span class="font-bold text-card-foreground">${class_info.propiedades_quimicas.acidez_eq_ac_citrico_100ml}</span>
+                </div>
+                <div class="flex justify-between items-center p-3 bg-muted/50 rounded-xl">
+                    <span class="text-muted-foreground font-medium">pH</span>
+                    <span class="font-bold text-card-foreground">${class_info.propiedades_quimicas.ph}</span>
+                </div>
+                <div class="flex justify-between items-center p-3 bg-muted/50 rounded-xl">
+                    <span class="text-muted-foreground font-medium">°Brix</span>
+                    <span class="font-bold text-card-foreground">${class_info.propiedades_quimicas.brix}</span>
+                </div>
+            `;
+
+            results.classList.remove('hidden');
+            results.scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>

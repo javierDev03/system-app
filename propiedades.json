@@ -1,0 +1,172 @@
+{
+  "Defectuoso": {
+    "Propiedades físicas": {
+      "Diámetro (cm)": "5.63 ± 0.01",
+      "Longitud (cm)": "6.83 ± 0.01",
+      "Firmeza (kgf/cm2)": "0.62 ± 0.01"
+    },
+    "Colorimetría": {
+      "a*": "",
+      "b*": "",
+      "Luminosidad": "",
+      "Tonalidad": "",
+      "Pureza": ""
+    },
+    "Propiedades químicas": {
+      "Acidez (eq ac. Cítrico/100 ml)": "0.98 ± 0.01",
+      "pH": "4.66 ± 0.01",
+      "°Brix": "1.34 ± 0.01"
+    },
+    "Integridad": "Entero"
+  },
+
+  "Inmaduro_Verde": {
+    "Propiedades físicas": {
+      "Diámetro (cm)": "5.90 ± 0.54",
+      "Longitud (cm)": "7.43 ± 0.50",
+      "Firmeza (kgf/cm2)": "0.606 ± 0.00"
+    },
+    "Colorimetría": {
+      "a*": "4.63 ± 1.88",
+      "b*": "23.68 ± 1.95",
+      "Luminosidad": "47.38 ± 3.65",
+      "Tonalidad": "78.93",
+      "Pureza": "24.13"
+    },
+    "Propiedades químicas": {
+      "Acidez (eq ac. Cítrico/100 ml)": "1.00 ± 0.00",
+      "pH": "4.00 ± 0.00",
+      "°Brix": "1.34 ± 0.002"
+    },
+    "Integridad": "Entero"
+  },
+
+  "Inmaduro_Verde_Cortado": {
+    "Propiedades físicas": {
+      "Diámetro (cm)": "5.90 ± 0.54 (del fruto original)",
+      "Longitud (cm)": "7.43 ± 0.50 (del fruto original)",
+      "Firmeza (kgf/cm2)": "N/A (no comparable por corte)"
+    },
+    "Colorimetría": {
+      "a*": "4.63 ± 1.88 (pulpa expuesta, referencial)",
+      "b*": "23.68 ± 1.95 (pulpa expuesta, referencial)",
+      "Luminosidad": "47.38 ± 3.65 (pulpa expuesta, referencial)",
+      "Tonalidad": "78.93 (pulpa expuesta, referencial)",
+      "Pureza": "24.13 (pulpa expuesta, referencial)"
+    },
+    "Propiedades químicas": {
+      "Acidez (eq ac. Cítrico/100 ml)": "1.00 ± 0.00",
+      "pH": "4.00 ± 0.00",
+      "°Brix": "1.34 ± 0.002"
+    },
+    "Integridad": "Cortado",
+    "Notas": "Valores base de Inmaduro_Verde. Firmeza no aplicable; colorimetría en pulpa puede variar según tiempo de exposición."
+  },
+
+  "Inmaduro_Rojizo": {
+    "Propiedades físicas": {
+      "Diámetro (cm)": "6.51 ± 0.02",
+      "Longitud (cm)": "3.96 ± 0.01",
+      "Firmeza (kgf/cm2)": "0.98 ± 0.00"
+    },
+    "Colorimetría": {
+      "a*": "15.27 ± 0.03",
+      "b*": "17.03 ± 0.03",
+      "Luminosidad": "22.10 ± 0.09",
+      "Tonalidad": "48.12",
+      "Pureza": "22.87"
+    },
+    "Propiedades químicas": {
+      "Acidez (eq ac. Cítrico/100 ml)": "0.013 ± 0.000",
+      "pH": "4.37 ± 0.13",
+      "°Brix": "29.03 ± 0.58"
+    },
+    "Integridad": "Entero"
+  },
+
+  "Inmaduro_Rojizo_Cortado": {
+    "Propiedades físicas": {
+      "Diámetro (cm)": "6.51 ± 0.02 (del fruto original)",
+      "Longitud (cm)": "3.96 ± 0.01 (del fruto original)",
+      "Firmeza (kgf/cm2)": "N/A (no comparable por corte)"
+    },
+    "Colorimetría": {
+      "a*": "15.27 ± 0.03 (pulpa expuesta, referencial)",
+      "b*": "17.03 ± 0.03 (pulpa expuesta, referencial)",
+      "Luminosidad": "22.10 ± 0.09 (pulpa expuesta, referencial)",
+      "Tonalidad": "48.12 (pulpa expuesta, referencial)",
+      "Pureza": "22.87 (pulpa expuesta, referencial)"
+    },
+    "Propiedades químicas": {
+      "Acidez (eq ac. Cítrico/100 ml)": "0.013 ± 0.000",
+      "pH": "4.37 ± 0.13",
+      "°Brix": "29.03 ± 0.58"
+    },
+    "Integridad": "Cortado",
+    "Notas": "Valores base de Inmaduro_Rojizo. Firmeza no aplicable; colorimetría en pulpa puede variar según tiempo de exposición."
+  },
+
+  "Maduro": {
+    "Propiedades físicas": {
+      "Diámetro (cm)": "6.80 ± 0.01",
+      "Longitud (cm)": "4.40 ± 0.01",
+      "Firmeza (kgf/cm2)": "0.73 ± 0.00"
+    },
+    "Colorimetría": {
+      "a*": "13.55 ± 0.05",
+      "b*": "13.73 ± 0.06",
+      "Luminosidad": "17.98 ± 0.09",
+      "Tonalidad": "45.38",
+      "Pureza": "19.29"
+    },
+    "Propiedades químicas": {
+      "Acidez (eq ac. Cítrico/100 ml)": "0.011 ± 0.00",
+      "pH": "4.30 ± 0.08",
+      "°Brix": "34.00 ± 0.47"
+    },
+    "Integridad": "Entero"
+  },
+
+  "Maduro_Cortado": {
+    "Propiedades físicas": {
+      "Diámetro (cm)": "6.80 ± 0.01 (del fruto original)",
+      "Longitud (cm)": "4.40 ± 0.01 (del fruto original)",
+      "Firmeza (kgf/cm2)": "N/A (no comparable por corte)"
+    },
+    "Colorimetría": {
+      "a*": "13.55 ± 0.05 (pulpa expuesta, referencial)",
+      "b*": "13.73 ± 0.06 (pulpa expuesta, referencial)",
+      "Luminosidad": "17.98 ± 0.09 (pulpa expuesta, referencial)",
+      "Tonalidad": "45.38 (pulpa expuesta, referencial)",
+      "Pureza": "19.29 (pulpa expuesta, referencial)"
+    },
+    "Propiedades químicas": {
+      "Acidez (eq ac. Cítrico/100 ml)": "0.011 ± 0.00",
+      "pH": "4.30 ± 0.08",
+      "°Brix": "34.00 ± 0.47"
+    },
+    "Integridad": "Cortado",
+    "Notas": "Valores base de Maduro. Firmeza no aplicable; colorimetría en pulpa puede variar según tiempo de exposición."
+  },
+
+  "Sobremaduro": {
+    "Propiedades físicas": {
+      "Diámetro (cm)": "6.80 ± 0.01",
+      "Longitud (cm)": "4.47 ± 0.02",
+      "Firmeza (kgf/cm2)": "0.71 ± 0.00"
+    },
+    "Colorimetría": {
+      "a*": "12.85 ± 0.06",
+      "b*": "12.49 ± 0.08",
+      "Luminosidad": "15.83 ± 0.12",
+      "Tonalidad": "44.19",
+      "Pureza": "17.92"
+    },
+    "Propiedades químicas": {
+      "Acidez (eq ac. Cítrico/100 ml)": "0.023 ± 0.006",
+      "pH": "4.22 ± 0.01",
+      "°Brix": "8.67 ± 0.19"
+    },
+    "Integridad": "Entero"
+  }
+}
